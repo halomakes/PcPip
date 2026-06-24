@@ -1,0 +1,41 @@
+@use "./colors";
+
+$scanlineSizeSm: 6px;
+
+@keyframes scan {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 100%;
+  }
+}
+
+$dim: rgba(0, 0, 0, .2);
+$bright: rgba(0, 0, 0, 0);
+$mid: rgba(0, 0, 0, .2);
+
+@mixin scanlines($color) {
+  background: $color linear-gradient(to top, $bright 0%, $dim 5%, $dim 10%, $bright 15%, $bright 100%);
+  background-size: cover;
+  background-size: 100% $scanlineSizeSm;
+  background-position: 0 0;
+  animation: scan 120s infinite linear;
+}
+
+@keyframes roll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 600%;
+  }
+}
+
+@mixin crtRoll() {
+  background: linear-gradient(to top, $bright 0%, $mid 15%, $mid 20%, $bright 35%, $bright 100%);
+  background-size: cover;
+  background-size: 100% 300%;
+  background-position: 0 0;
+  animation: roll 9.07s linear infinite;
+}

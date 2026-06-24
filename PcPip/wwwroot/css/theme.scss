@@ -1,0 +1,50 @@
+@forward "common/colors";
+@forward "common/typography";
+
+@forward "components/navbar";
+
+@use "common/colors";
+@use "common/elements";
+@use "common/effects";
+
+html {
+  background-color: grey;
+
+  body {
+    width: 1280px;
+    height: 1024px;
+    background-color: colors.$bg;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    position: relative;
+
+    &:after, &:before {
+      @include elements.pseudoOverlay();
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 1;
+      z-index: 9999;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    &:after {
+      backdrop-filter: grayscale(100%);
+      @include effects.scanlines(var(--filter_color));
+      z-index: 999;
+    }
+
+    &:before {
+      @include effects.crtRoll();
+    }
+  }
+
+  main {
+    padding: 12px;
+  }
+}

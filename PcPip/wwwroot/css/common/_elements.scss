@@ -1,0 +1,9 @@
+@mixin pseudoElement() {
+  content: '';
+  display: block;
+}
+
+@mixin pseudoOverlay() {
+  @include pseudoElement();
+  position: absolute;
+}

@@ -1,3 +1,30 @@
-@page
+@page "/effects"
+<div style="display:flex;flex-direction: row;">
+    <div>
+        <h1>RGB stuff goes here</h1>
+        <input type="color" value="@InColor" @onchange="UpdateColor">
+    </div>
+    <img src="/img/boy_pip.webp" class="invert" alt="Vault Boy looking at Pip" width="200">
 
-<h1>RGB stuff goes here</h1>
+</div>
+<style>
+    html {
+        --filter_color: @InColor;
+    }
+</style>
+
+@code{
+
+    [Parameter]
+    public string InColor { get; set; } = "#0f0";
+
+    [Parameter]
+    public EventCallback<string> ReturnedColor { get; set; }
+
+    private void UpdateColor(ChangeEventArgs e)
+    {
+        InColor = e.Value.ToString();
+        ReturnedColor.InvokeAsync(InColor);
+    }
+
+}

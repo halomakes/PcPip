@@ -1,0 +1,18 @@
+@use "./colors";
+
+$font: 'PipBoy';
+
+@font-face {
+  font-family: #{$font};
+  src: url("/font.otf") format("opentype");
+}
+
+html {
+  font-family: #{$font};
+  color: colors.$ui;
+}
+
+a, a:active, a:visited, a:hover, a:active {
+  text-decoration: none;
+  color: unset;
+}

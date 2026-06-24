@@ -1,0 +1,97 @@
+@use "../common/sizing";
+@use "../common/colors";
+@use "../common/elements";
+
+nav {
+  text-transform: uppercase;
+  font-size: 32px;
+  margin: 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+
+  & > i {
+    margin: 0 24px;
+    flex-grow: 0;
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    top: 8px;
+
+    &:after {
+      @include elements.pseudoOverlay();
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      opacity: 0.5;
+      background-color: colors.$ui;
+    }
+  }
+
+  & > inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    align-self: flex-end;
+    flex-grow: 1;
+    position: relative;
+
+    & > a {
+      $bar-width: 12px;
+      padding: 0 $bar-width;
+      position: relative;
+      text-align: center;
+      margin: 20px;
+      z-index: 2;
+      height: 48px;
+
+      &.active {
+        $bar-height: 32px;
+        $border: sizing.$border-thickness solid colors.$ui;
+        background-color: colors.$bg;
+
+        &:before {
+          border-left: #{$border};
+          left: -1 * $bar-width;
+        }
+
+        &:after {
+          border-right: #{$border};
+          right: -1 * $bar-width;
+        }
+
+        &:before, &:after {
+          @include elements.pseudoOverlay();
+          width: $bar-width;
+          height: $bar-height;
+          border-top: #{$border};
+          position: absolute;
+          top: 12px;
+          background-color: colors.$bg;
+        }
+      }
+    }
+  }
+
+  &:after {
+    @include elements.pseudoOverlay();
+    width: 100%;
+    height: 12px;
+    $border: sizing.$border-thickness solid colors.$ui;
+    border-top: $border;
+    border-left: $border;
+    border-right: $border;
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+  }
+}

@@ -1,29 +1,21 @@
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">PcPip</a>
-    </div>
-</div>
+@inject NavigationManager NavigationManager
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+@{
+    const int iconSize = 32;
+}
 
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
-    </nav>
-</div>
+<nav>
+    <i>
+        <LucideIcon Name="settings" Size="iconSize"></LucideIcon>
+    </i>
+    <inner>
+        <NavLink Match="NavLinkMatch.Prefix" href="/monitor">Mon</NavLink>
+        <NavLink Match="NavLinkMatch.Prefix" href="/effects">FX</NavLink>
+        <NavLink Match="NavLinkMatch.Prefix" href="/terminal">Data</NavLink>
+        <NavLink Match="NavLinkMatch.Prefix" href="/configuration">Conf</NavLink>
+        <NavLink Match="NavLinkMatch.Prefix" href="/radio">Radio</NavLink>
+    </inner>
+    <i>
+        <LucideIcon Name="boom-box" Size="iconSize"></LucideIcon>
+    </i>
+</nav>
